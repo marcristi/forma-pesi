@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="sfondo" cx="30%" cy="20%" r="95%">
+      <stop offset="0%" stop-color="#2a1a14"/>
+      <stop offset="55%" stop-color="#14110f"/>
+      <stop offset="100%" stop-color="#0b0b0d"/>
+    </radialGradient>
+    <linearGradient id="disco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffa062"/>
+      <stop offset="100%" stop-color="#ff4d1f"/>
+    </linearGradient>
+    <linearGradient id="barra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f4f6"/>
+      <stop offset="100%" stop-color="#b9bcc4"/>
+    </linearGradient>
+    <filter id="ombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sfondo)"/>
+  <circle cx="512" cy="512" r="360" fill="none" stroke="#ff6b35" stroke-opacity="0.10" stroke-width="40"/>
+  <g filter="url(#ombra)" transform="rotate(-30 512 512)">
+    <rect x="150" y="487" width="724" height="50" rx="25" fill="url(#barra)"/>
+    <rect x="232" y="352" width="78" height="320" rx="30" fill="url(#disco)"/>
+    <rect x="318" y="397" width="62" height="230" rx="24" fill="url(#disco)"/>
+    <rect x="714" y="352" width="78" height="320" rx="30" fill="url(#disco)"/>
+    <rect x="644" y="397" width="62" height="230" rx="24" fill="url(#disco)"/>
+    <rect x="390" y="472" width="20" height="80" rx="8" fill="#d9dbe0"/>
+    <rect x="614" y="472" width="20" height="80" rx="8" fill="#d9dbe0"/>
+  </g>
+</svg>

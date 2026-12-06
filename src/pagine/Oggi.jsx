@@ -23,6 +23,16 @@ export default function Oggi({ archivio, timer }) {
 
       <Settimana dati={dati} oggi={oggi} scelto={scelto} onScegli={setScelto} />
 
+      {!archivio.demo && Object.keys(dati.sessioni).length === 0 && (
+        <section className="card benvenuto">
+          <div>
+            <h2>Prima volta qui?</h2>
+            <p className="meta">Guarda come funziona con otto settimane di allenamenti di esempio. I tuoi dati non vengono toccati.</p>
+          </div>
+          <button className="secondario" onClick={archivio.avviaDemo}>Prova con dati di esempio</button>
+        </section>
+      )}
+
       {scelto === 'riposo' && <Riposo />}
       {scelto === 'cardio' && <Cardio archivio={archivio} data={oggi} />}
       {trovaGiorno(scelto) && (

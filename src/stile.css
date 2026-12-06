@@ -661,3 +661,92 @@ body.bloccato { overflow: hidden; }
 
 @keyframes dissolvenza { from { opacity: 0; } }
 @keyframes sale { from { transform: translateY(40px); opacity: 0.4; } }
+
+/* Dati di esempio */
+
+.striscia-demo {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: calc(var(--sicuro-su) + 8px) 16px 8px;
+  background: var(--accento);
+  color: #1a0a03;
+  font-size: 14px;
+  font-weight: 700;
+}
+.striscia-demo button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  font-weight: 700;
+  font-size: 13px;
+}
+.striscia-demo ~ .contenuto { padding-top: 16px; }
+
+.benvenuto { display: grid; gap: 4px; border-color: rgba(255, 107, 53, 0.35); }
+.benvenuto h2 { margin-bottom: 2px; }
+
+/* Presentazione: solo sugli schermi larghi */
+
+.presentazione { display: none; }
+
+@media (min-width: 980px) {
+  body { background: radial-gradient(1200px 700px at 20% 10%, #22160f 0%, var(--sfondo) 60%); }
+
+  .pagina-intera {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 460px) 400px;
+    gap: 80px;
+    justify-content: center;
+    align-items: center;
+    padding: 32px;
+  }
+
+  .presentazione { display: block; }
+  .presentazione-icona { border-radius: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+  .presentazione h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; margin-top: 22px; }
+  .presentazione-sotto { font-size: 19px; color: var(--tenue); margin-top: 10px; line-height: 1.5; }
+  .presentazione-punti { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .presentazione-punti li {
+    padding-left: 18px;
+    border-left: 2px solid var(--accento);
+    color: var(--tenue);
+    line-height: 1.5;
+  }
+  .presentazione-punti strong { color: var(--testo); }
+  .presentazione-demo { width: auto; padding: 0 28px; margin-top: 30px; }
+  .presentazione-tecnologie { margin-top: 28px; font-size: 14px; font-weight: 600; color: var(--molto-tenue); letter-spacing: 0.02em; }
+  .presentazione-link { margin-top: 8px; font-size: 14px; color: var(--molto-tenue); display: flex; gap: 8px; }
+  .presentazione-link a { color: var(--accento); font-weight: 600; text-decoration: none; }
+  .presentazione-link a:hover { text-decoration: underline; }
+
+  /* Il riquadro del telefono. transform lo rende il riferimento per gli elementi
+     position: fixed (barra in basso, timer, guida), che così restano dentro il telefono. */
+  .telefono {
+    position: relative;
+    height: min(860px, calc(100dvh - 64px));
+    border-radius: 48px;
+    border: 10px solid #1d1f25;
+    box-shadow: 0 0 0 1px #2e313a, 0 40px 80px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    transform: translateZ(0);
+    background: var(--sfondo);
+  }
+  .app {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .app::-webkit-scrollbar { display: none; }
+  .foglio { max-height: 88%; }
+}
+
+/* Chi usa la tastiera vede sempre dove si trova */
+:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; }
+input:focus-visible { outline: none; }

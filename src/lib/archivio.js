@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { generaDatiDemo } from './demo.js'
 
 // Tutti i dati stanno nel localStorage del telefono: niente server, niente account.
 // La chiave contiene la versione, così in futuro si può cambiare formato senza rompere nulla.
@@ -43,13 +44,32 @@ export function serieVuote(esercizio) {
   return Array.from({ length: esercizio.serie }, () => ({ kg: '', reps: '', fatta: false }))
 }
 
-export function useArchivio() {
-  const [dati, setDati] = useState(leggi)
+// Modalità dimostrazione: l'app lavora su dati di esempio tenuti solo in memoria.
+// I dati veri restano nel localStorage, intatti, e tornano appena si esce.
+// Si attiva anche aprendo l'indirizzo con ?demo, comodo per il link nel CV.
+function demoDaIndirizzo() {
+  return new URLSearchParams(window.location.search).has('demo')
+}
 
-  // Ogni modifica viene salvata subito.
+export function useArchivio() {
+  const [veri, setVeri] = useState(leggi)
+  const [esempio, setEsempio] = useState(() => (demoDaIndirizzo() ? generaDatiDemo() : null))
+
+  const demo = esempio !== null
+  const dati = demo ? esempio : veri
+  const setDati = demo ? setEsempio : setVeri
+
+  const avviaDemo = useCallback(() => setEsempio(generaDatiDemo()), [])
+  const esciDemo = useCallback(() => {
+    setEsempio(null)
+    // Toglie ?demo dall'indirizzo, così ricaricando la pagina non si rientra nella demo.
+    if (demoDaIndirizzo()) window.history.replaceState(null, '', window.location.pathname)
+  }, [])
+
+  // Ogni modifica ai dati veri viene salvata subito.
   useEffect(() => {
-    scrivi(dati)
-  }, [dati])
+    scrivi(veri)
+  }, [veri])
 
   // Aggiorna una singola serie di un esercizio; crea la sessione se non esiste ancora.
   const aggiornaSerie = useCallback((data, giornoId, esercizio, indice, modifica) => {
@@ -66,7 +86,7 @@ export function useArchivio() {
         },
       }
     })
-  }, [])
+  }, [setDati])
 
   const aggiungiSerie = useCallback((data, giornoId, esercizio) => {
     setDati((prima) => {
@@ -81,17 +101,17 @@ export function useArchivio() {
         },
       }
     })
-  }, [])
+  }, [setDati])
 
   const impostaCardio = useCallback((data, valori) => {
     setDati((prima) => ({
       ...prima,
       cardio: { ...prima.cardio, [data]: { ...(prima.cardio[data] ?? {}), ...valori } },
     }))
-  }, [])
+  }, [setDati])
 
-  const sostituisci = useCallback((nuovi) => setDati(nuovi), [])
-  const cancellaTutto = useCallback(() => setDati(VUOTO), [])
+  const sostituisci = useCallback((nuovi) => setDati(nuovi), [setDati])
+  const cancellaTutto = useCallback(() => setDati(VUOTO), [setDati])
 
-  return { dati, aggiornaSerie, aggiungiSerie, impostaCardio, sostituisci, cancellaTutto }
+  return { dati, demo, avviaDemo, esciDemo, aggiornaSerie, aggiungiSerie, impostaCardio, sostituisci, cancellaTutto }
 }

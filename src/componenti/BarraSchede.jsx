@@ -15,10 +15,7 @@ export default function BarraSchede({ pagina, onCambia }) {
           key={id}
           className={pagina === id ? 'attiva' : ''}
           aria-current={pagina === id ? 'page' : undefined}
-          onClick={() => {
-            onCambia(id)
-            window.scrollTo({ top: 0 })
-          }}
+          onClick={() => onCambia(id)}
         >
           <Icona />
           <span>{etichetta}</span>

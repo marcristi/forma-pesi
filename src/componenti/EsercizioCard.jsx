@@ -11,12 +11,17 @@ export default function EsercizioCard({ esercizio, serie, ultima, obiettivo, onA
   const fatte = serie.filter((s) => s.fatta).length
   const completo = fatte >= esercizio.serie
 
-  // Valori suggeriti per una riga: il carico della serie prima, altrimenti l'obiettivo.
+  // Valori suggeriti per una riga. Kg: quelli della serie prima, altrimenti l'obiettivo.
+  // Ripetizioni: se il carico resta uguale, una in più di quelle fatte l'ultima volta
+  // nella stessa serie (senza superare il massimo); se il carico sale, si riparte dal minimo.
   function suggerito(indice) {
     const precedente = serie.slice(0, indice).reverse().find((s) => numero(s.kg) !== null)
+    const stessaSerie = ultima?.serie[indice]
+    let reps = obiettivo.reps
+    if (!obiettivo.aumenta && stessaSerie) reps = Math.min(esercizio.repMax, stessaSerie.reps + 1)
     return {
       kg: precedente ? numero(precedente.kg) : obiettivo.kg,
-      reps: obiettivo.reps,
+      reps,
     }
   }
 

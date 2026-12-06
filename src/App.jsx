@@ -7,6 +7,7 @@ import Progressi from './pagine/Progressi.jsx'
 import Altro from './pagine/Altro.jsx'
 import BarraSchede from './componenti/BarraSchede.jsx'
 import TimerRecupero from './componenti/TimerRecupero.jsx'
+import { FornitoreGuida } from './componenti/GuidaEsercizio.jsx'
 
 export default function App() {
   const [pagina, setPagina] = useState('oggi')
@@ -15,14 +16,16 @@ export default function App() {
 
   return (
     <div className="app">
-      <main className="contenuto">
-        {pagina === 'oggi' && <Oggi archivio={archivio} timer={timer} />}
-        {pagina === 'scheda' && <Scheda />}
-        {pagina === 'progressi' && <Progressi dati={archivio.dati} />}
-        {pagina === 'altro' && <Altro archivio={archivio} />}
-      </main>
-      <TimerRecupero timer={timer} />
-      <BarraSchede pagina={pagina} onCambia={setPagina} />
+      <FornitoreGuida>
+        <main className="contenuto">
+          {pagina === 'oggi' && <Oggi archivio={archivio} timer={timer} />}
+          {pagina === 'scheda' && <Scheda />}
+          {pagina === 'progressi' && <Progressi dati={archivio.dati} />}
+          {pagina === 'altro' && <Altro archivio={archivio} />}
+        </main>
+        <TimerRecupero timer={timer} />
+        <BarraSchede pagina={pagina} onCambia={setPagina} />
+      </FornitoreGuida>
     </div>
   )
 }

@@ -2,10 +2,12 @@ import { useRef } from 'react'
 import { formattaKg, numero, riassunto } from '../lib/progressione.js'
 import { minutiSecondi } from '../lib/timer.js'
 import { dataBreve } from '../lib/date.js'
-import { IconaSpunta, IconaSu } from './Icone.jsx'
+import { IconaInfo, IconaSpunta, IconaSu } from './Icone.jsx'
+import { useApriGuida } from './GuidaEsercizio.jsx'
 
 export default function EsercizioCard({ esercizio, serie, ultima, obiettivo, onAggiorna, onAggiungi, onSerieFatta }) {
   const campiKg = useRef([])
+  const apriGuida = useApriGuida()
   const fatte = serie.filter((s) => s.fatta).length
   const completo = fatte >= esercizio.serie
 
@@ -39,14 +41,18 @@ export default function EsercizioCard({ esercizio, serie, ultima, obiettivo, onA
   return (
     <article className={`card esercizio ${completo ? 'completo' : ''}`}>
       <header className="esercizio-testa">
-        <div>
-          <h3>{esercizio.nome}</h3>
-          <p className="meta">
-            {esercizio.serie} × {esercizio.repMin === esercizio.repMax ? esercizio.repMin : `${esercizio.repMin}–${esercizio.repMax}`}
-            <span className="punto">·</span>
-            recupero {minutiSecondi(esercizio.recupero)}
-          </p>
-        </div>
+        <button className="esercizio-titolo" onClick={() => apriGuida(esercizio)}>
+          <img className="miniatura" src={`/esercizi/${esercizio.id}-1.webp`} alt="" loading="lazy" decoding="async" />
+          <span className="esercizio-testo">
+            <span className="esercizio-nome">{esercizio.nome}</span>
+            <span className="meta">
+              {esercizio.serie} × {esercizio.repMin === esercizio.repMax ? esercizio.repMin : `${esercizio.repMin}–${esercizio.repMax}`}
+              <span className="punto">·</span>
+              recupero {minutiSecondi(esercizio.recupero)}
+            </span>
+            <span className="come-si-fa"><IconaInfo /> Come si fa</span>
+          </span>
+        </button>
         <span className={`contatore ${completo ? 'ok' : ''}`}>{fatte}/{esercizio.serie}</span>
       </header>
 

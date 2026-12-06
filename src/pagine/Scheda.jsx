@@ -1,11 +1,13 @@
 import { CARDIO, SCHEDA, SETTIMANA } from '../dati/scheda.js'
 import { nomeGiorno } from '../lib/date.js'
 import { minutiSecondi } from '../lib/timer.js'
+import { useApriGuida } from '../componenti/GuidaEsercizio.jsx'
 
 // Lunedì → domenica
 const ORDINE = [1, 2, 3, 4, 5, 6, 0]
 
 export default function Scheda() {
+  const apriGuida = useApriGuida()
   return (
     <div className="pagina">
       <header className="pagina-testa">
@@ -46,7 +48,7 @@ export default function Scheda() {
             <ol className="lista-esercizi">
               {giorno.esercizi.map((es) => (
                 <li key={es.id}>
-                  <span className="nome">{es.nome}</span>
+                  <button className="nome" onClick={() => apriGuida(es)}>{es.nome}</button>
                   <span className="dettaglio">
                     {es.serie}×{es.repMin === es.repMax ? es.repMin : `${es.repMin}–${es.repMax}`} · {minutiSecondi(es.recupero)}
                   </span>

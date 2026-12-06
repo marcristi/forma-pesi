@@ -62,3 +62,10 @@ export const IconaSu = () => (
     <path d="M12 19V5M6 11l6-6 6 6" />
   </svg>
 )
+
+export const IconaInfo = () => (
+  <svg {...base} width={16} height={16} className="icona-info">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 8h.01" />
+  </svg>
+)

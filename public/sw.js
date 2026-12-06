@@ -2,7 +2,7 @@
 // Pagine: prima la rete, così gli aggiornamenti arrivano subito; senza rete, la copia salvata.
 // File statici (JS, CSS, icone): prima la copia salvata, poi la rete. Vite mette un codice
 // nel nome di ogni file, quindi un file nuovo ha sempre un nome nuovo.
-const CACHE = 'forma-pesi-v2'
+const CACHE = 'forma-pesi-v3'
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest'])))

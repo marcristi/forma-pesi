@@ -1,5 +1,6 @@
 # Forma Pesi
 
+**Prova l'app:** https://forma-pesi.netlify.app
 Web app installabile (PWA) per seguire una scheda di allenamento in palestra e registrare i carichi serie per serie. Ogni volta mostra cosa hai fatto l'ultima volta e calcola l'obiettivo di oggi con la doppia progressione.
 
 ## Funzionalità

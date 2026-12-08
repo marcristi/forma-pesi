@@ -349,6 +349,32 @@ export const GUIDA = {
       'Ripetizioni troppo corte.',
     ],
   },
+    'ginocchia-parallele': {
+    muscoli: ['Addome, soprattutto la parte bassa', 'Flessori dell\'anca'],
+    esecuzione: [
+      'Avambracci appoggiati ai cuscinetti, schiena contro lo schienale, gambe distese.',
+      'Porta le ginocchia verso il petto e arrotola il bacino in avanti alla fine del movimento.',
+      'Scendi lentamente fino a gambe distese, senza dondolare.',
+    ],
+    errori: [
+      'Alzare solo le ginocchia senza arrotolare il bacino: lavorano le anche, non l\'addome.',
+      'Usare lo slancio delle gambe per risalire.',
+    ],
+  },
+  'crunch-macchina': {
+    muscoli: ['Addome'],
+    esecuzione: [
+      'Regola il sedile in modo che le maniglie o i cuscinetti stiano all\'altezza delle spalle.',
+      'Arrotola il busto verso le ginocchia, come se volessi avvicinare lo sterno al bacino.',
+      'Stringi l\'addome un secondo in basso, poi torna lentamente.',
+    ],
+    errori: [
+      'Tirare con le braccia invece di chiudere con l\'addome.',
+      'Piegarsi dalle anche con la schiena dritta: il movimento parte dall\'arrotolamento della colonna.',
+      'Carico così pesante da non riuscire a controllare la risalita.',
+    ],
+  },
+
 }
 
 export function immaginiEsercizio(id) {

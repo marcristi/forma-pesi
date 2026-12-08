@@ -14,6 +14,7 @@ export const SCHEDA = [
       { id: 't-bar', nome: 'Rematore T-bar', serie: 3, repMin: 8, repMax: 10, recupero: 120, incremento: 2.5, pesante: true },
       { id: 'alzate-laterali', nome: 'Alzate laterali manubri', serie: 4, repMin: 12, repMax: 15, recupero: 75, incremento: 1 },
       { id: 'dip', nome: 'Dip alle parallele', serie: 3, repMin: 8, repMax: 12, recupero: 120, incremento: 2.5, nota: 'Kg = zavorra aggiunta, 0 a corpo libero' },
+      { id: 'ginocchia-parallele', nome: 'Sollevamento ginocchia alle parallele', serie: 3, repMin: 10, repMax: 15, recupero: 60, incremento: 2.5, nota: 	'Kg = manubrio tra i piedi, 0 a corpo libero' },
     ],
   },
   {
@@ -40,6 +41,7 @@ export const SCHEDA = [
       { id: 'curl-bilanciere', nome: 'Curl con bilanciere', serie: 3, repMin: 8, repMax: 10, recupero: 90, incremento: 2.5 },
       { id: 'panca-scott', nome: 'Panca Scott', serie: 3, repMin: 10, repMax: 12, recupero: 75, incremento: 2.5 },
       { id: 'estensioni-testa', nome: 'Estensioni sopra la testa, un manubrio', serie: 3, repMin: 10, repMax: 12, recupero: 75, incremento: 2 },
+      { id:'crunch-macchina', nome: 'Crunch alla macchina', serie: 3, repMin: 10, repMax: 15, recupero: 60, incremento: 5 },
     ],
   },
   {
@@ -66,6 +68,7 @@ export const SCHEDA = [
       { id: 'back-extension', nome: 'Back extension per i glutei', serie: 3, repMin: 12, repMax: 15, recupero: 75, incremento: 2.5, nota: 'Schiena alta arrotondata, spingi con i glutei' },
       { id: 'abduttori', nome: 'Abduttori', serie: 3, repMin: 15, repMax: 15, recupero: 60, incremento: 5 },
       { id: 'polpacci-seduto', nome: 'Polpacci da seduto', serie: 4, repMin: 12, repMax: 15, recupero: 60, incremento: 5 },
+        { id: 'ginocchia-parallele', nome: 'Sollevamento ginocchia alle parallele', serie: 3, repMin: 10, repMax: 15, recupero: 60, incremento: 2.5, nota: 'Kg = manubrio tra i piedi, 0 a corpo libero' },
     ],
   },
 ]
